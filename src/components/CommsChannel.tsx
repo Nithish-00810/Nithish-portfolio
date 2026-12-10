@@ -10,6 +10,7 @@ import {
   Share2,
   Terminal,
 } from 'lucide-react';
+import { Reveal } from './Reveal';
 import type { CommsProfile } from '../types/portfolio';
 
 export interface CommsChannelProps {
@@ -62,18 +63,22 @@ export function CommsChannel({ comms, ownerName }: CommsChannelProps) {
 
   return (
     <section id="comms" aria-labelledby="comms-heading" className="scroll-mt-20 py-12 sm:py-16">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="h-4 w-0.5 bg-hud-crimson" aria-hidden="true" />
-          <h2
-            id="comms-heading"
-            className="font-mono text-sm font-semibold tracking-[0.16em] text-hud-text uppercase sm:text-base"
-          >
-            04 // COMMS_CHANNEL
-          </h2>
+      <Reveal variant="rise" className="mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="h-4 w-0.5 bg-hud-crimson" aria-hidden="true" />
+            <Reveal variant="mask" delay={60}>
+              <h2
+                id="comms-heading"
+                className="font-mono text-sm font-semibold tracking-[0.16em] text-hud-text uppercase sm:text-base"
+              >
+                04 // COMMS_CHANNEL
+              </h2>
+            </Reveal>
+          </div>
+          <span className="hud-label">DIRECT_UPLINK :: {ownerName.toUpperCase()}</span>
         </div>
-        <span className="hud-label">DIRECT_UPLINK :: {ownerName.toUpperCase()}</span>
-      </div>
+      </Reveal>
 
       <div className="hud-window">
         <div className="hud-window-bar">
@@ -100,10 +105,10 @@ export function CommsChannel({ comms, ownerName }: CommsChannelProps) {
             </div>
 
             <div className="space-y-3">
-              <div className="flex items-center justify-between gap-3 border border-hud-border bg-hud-canvas px-4 py-3">
+              <div className="flex flex-col gap-3 border border-hud-border bg-hud-canvas px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-hud-crimson" aria-hidden="true" />
-                  <span className="truncate font-mono text-xs text-hud-text sm:text-sm">
+                  <span className="min-w-0 break-all font-mono text-xs text-hud-text sm:text-sm">
                     {comms.email}
                   </span>
                 </div>
@@ -112,14 +117,14 @@ export function CommsChannel({ comms, ownerName }: CommsChannelProps) {
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   className={
                     copied
-                      ? 'inline-flex cursor-pointer items-center gap-2 border border-hud-crimson bg-hud-crimson/15 px-3.5 py-2 font-mono text-xs font-medium tracking-[0.12em] text-hud-rose uppercase'
-                      : 'inline-flex cursor-pointer items-center gap-2 border border-hud-border bg-hud-canvas px-3.5 py-2 font-mono text-xs font-medium tracking-[0.12em] text-hud-text uppercase hover:border-hud-crimson hover:text-hud-rose'
+                      ? 'inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-hud-crimson bg-hud-crimson/15 px-3.5 py-2 font-mono text-xs font-medium tracking-[0.12em] text-hud-rose uppercase sm:w-auto'
+                      : 'inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-hud-border bg-hud-canvas px-3.5 py-2 font-mono text-xs font-medium tracking-[0.12em] text-hud-text uppercase hover:border-hud-crimson hover:text-hud-rose sm:w-auto'
                   }
                 >
                   {copied ? (
@@ -137,7 +142,7 @@ export function CommsChannel({ comms, ownerName }: CommsChannelProps) {
 
                 <a
                   href={`mailto:${comms.email}`}
-                  className="inline-flex items-center gap-2 border border-hud-border bg-hud-surface px-3.5 py-2 font-mono text-xs font-medium tracking-[0.12em] text-hud-text uppercase hover:border-hud-muted"
+                  className="inline-flex w-full items-center justify-center gap-2 border border-hud-border bg-hud-surface px-3.5 py-2 font-mono text-xs font-medium tracking-[0.12em] text-hud-text uppercase hover:border-hud-muted sm:w-auto"
                 >
                   <Terminal className="h-3.5 w-3.5 text-hud-muted" aria-hidden="true" />
                   MAILTO

@@ -25,7 +25,7 @@ export function HudNavbar({ handle, status }: HudNavbarProps) {
             <a
               href="#hero"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex shrink-0 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-hud-text transition-colors hover:text-hud-rose focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-hud-crimson"
+              className="inline-flex min-w-0 shrink-0 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-hud-text transition-colors hover:text-hud-rose focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-hud-crimson"
             >
               <Shield className="h-3.5 w-3.5 text-hud-crimson" aria-hidden="true" />
               <span>{handle}</span>
@@ -95,7 +95,7 @@ export function HudNavbar({ handle, status }: HudNavbarProps) {
                 {status}
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.href}
