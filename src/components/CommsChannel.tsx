@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -10,7 +10,7 @@ import {
   Share2,
   Terminal,
 } from 'lucide-react';
-import { Reveal } from './Reveal';
+import { TerminalType } from './TerminalType';
 import type { CommsProfile } from '../types/portfolio';
 
 export interface CommsChannelProps {
@@ -56,51 +56,51 @@ export function CommsChannel({ comms, ownerName }: CommsChannelProps) {
         resetTimerRef.current = null;
       }, 2000);
     } catch {
-      // Fallback: open mail client only if clipboard access is blocked
       setCopied(false);
     }
   };
 
   return (
     <section id="comms" aria-labelledby="comms-heading" className="scroll-mt-20 py-12 sm:py-16">
-      <Reveal variant="rise" className="mb-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="h-4 w-0.5 bg-hud-crimson" aria-hidden="true" />
-            <Reveal variant="mask" delay={60}>
-              <h2
-                id="comms-heading"
-                className="font-mono text-sm font-semibold tracking-[0.16em] text-hud-text uppercase sm:text-base"
-              >
-                04 // COMMS_CHANNEL
-              </h2>
-            </Reveal>
-          </div>
-          <span className="hud-label">DIRECT_UPLINK :: {ownerName.toUpperCase()}</span>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="h-4 w-0.5 bg-hud-crimson" aria-hidden="true" />
+          <h2
+            id="comms-heading"
+            className="font-mono text-sm font-semibold tracking-[0.16em] text-hud-text uppercase sm:text-base"
+          >
+            <TerminalType text="04 // COMMS_CHANNEL" speed={26} />
+          </h2>
         </div>
-      </Reveal>
+        <span className="hud-label">
+          <TerminalType text={`DIRECT_UPLINK :: ${ownerName.toUpperCase()}`} speed={16} startDelay={160} />
+        </span>
+      </div>
 
       <div className="hud-window">
         <div className="hud-window-bar">
           <div className="flex items-center gap-2 text-hud-text">
             <Radio className="h-3.5 w-3.5 text-hud-crimson" aria-hidden="true" />
-            <span>COMMS://{comms.githubHandle}</span>
+            <span><TerminalType text={`COMMS://${comms.githubHandle}`} speed={18} startDelay={120} /></span>
           </div>
-          <span className="hud-badge hud-badge-crimson">SIGNAL: ONLINE</span>
+          <span className="hud-badge hud-badge-crimson">
+            <TerminalType text="SIGNAL: ONLINE" speed={22} startDelay={220} />
+          </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Direct Email Copy + Mailto Panel */}
           <div className="flex flex-col justify-between gap-6 border-b border-hud-border p-5 sm:p-6 lg:col-span-6 lg:border-r lg:border-b-0">
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="hud-label">PRIMARY_DISPATCH // EMAIL</span>
-                <span className="font-mono text-[11px] text-hud-muted">DIRECT_ONLY</span>
+                <span className="hud-label"><TerminalType text="PRIMARY_DISPATCH // EMAIL" speed={18} startDelay={120} /></span>
+                <span className="font-mono text-[11px] text-hud-muted"><TerminalType text="DIRECT_ONLY" speed={24} startDelay={220} /></span>
               </div>
               <p className="text-sm leading-relaxed text-hud-muted">
-                Reach <span className="font-medium text-hud-text">{ownerName}</span> directly via
-                email or verified external channels. Copy the address below or launch your mail
-                client.
+                <TerminalType
+                  text={`Reach ${ownerName} directly via email or verified external channels. Copy the address below or launch your mail client.`}
+                  speed={6}
+                  startDelay={260}
+                />
               </p>
             </div>
 
@@ -109,7 +109,7 @@ export function CommsChannel({ comms, ownerName }: CommsChannelProps) {
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-hud-crimson" aria-hidden="true" />
                   <span className="min-w-0 break-all font-mono text-xs text-hud-text sm:text-sm">
-                    {comms.email}
+                    <TerminalType text={comms.email} speed={10} startDelay={320} />
                   </span>
                 </div>
                 <span className="sr-only" aria-live="polite">
@@ -152,17 +152,16 @@ export function CommsChannel({ comms, ownerName }: CommsChannelProps) {
             </div>
           </div>
 
-          {/* Verified Social / GitHub Channel Links */}
           <div className="p-5 sm:p-6 lg:col-span-6">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="hud-label">EXTERNAL_NODES</span>
+              <span className="hud-label"><TerminalType text="EXTERNAL_NODES" speed={20} startDelay={160} /></span>
               <span className="font-mono text-[11px] text-hud-muted">
-                {String(comms.socials.length).padStart(2, '0')} CHANNELS
+                <TerminalType text={`${String(comms.socials.length).padStart(2, '0')} CHANNELS`} speed={18} startDelay={240} />
               </span>
             </div>
 
             <div className="hud-grid-frame grid-cols-1">
-              {comms.socials.map((social) => {
+              {comms.socials.map((social, index) => {
                 const isExternal = /^https?:\/\//i.test(social.url);
                 return (
                   <a
@@ -177,9 +176,11 @@ export function CommsChannel({ comms, ownerName }: CommsChannelProps) {
                         {renderPlatformIcon(social.platform)}
                       </div>
                       <div className="min-w-0">
-                        <div className="hud-label">{social.label}</div>
+                        <div className="hud-label">
+                          <TerminalType text={social.label} speed={18} startDelay={260 + index * 100} />
+                        </div>
                         <div className="mt-0.5 truncate font-mono text-xs font-medium text-hud-text sm:text-sm">
-                          {social.handle}
+                          <TerminalType text={social.handle} speed={10} startDelay={320 + index * 100} />
                         </div>
                       </div>
                     </div>

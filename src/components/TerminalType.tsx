@@ -30,6 +30,8 @@ export function TerminalType({
   const delayRef = useRef<number | null>(null);
   const startedRef = useRef(false);
   const hasCompletedOnceRef = useRef(false);
+  const lastScrollYRef = useRef(typeof window !== 'undefined' ? window.scrollY : 0);
+  const scrollDirRef = useRef<'up' | 'down'>('down');
 
   useEffect(() => {
     countRef.current = count;
@@ -98,6 +100,14 @@ export function TerminalType({
       }
     };
 
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < lastScrollYRef.current) scrollDirRef.current = 'up';
+      else if (y > lastScrollYRef.current) scrollDirRef.current = 'down';
+      lastScrollYRef.current = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -111,8 +121,8 @@ export function TerminalType({
               run(1);
             }
           } else if (startedRef.current) {
-            // Untype when leaving viewport (scrolling away/up/down past it).
-            if (countRef.current > 0) {
+            // Untype only when scrolling down; keep text visible when scrolling up.
+            if (scrollDirRef.current !== 'up' && countRef.current > 0) {
               run(-1);
             }
           }
@@ -125,6 +135,7 @@ export function TerminalType({
     return () => {
       clearTimers();
       observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
     };
   }, [text, speed, startDelay]);
 
@@ -137,7 +148,7 @@ export function TerminalType({
   }, [text]);
 
   const typed = text.slice(0, Math.max(0, Math.min(count, text.length)));
-  const cursorVisible = cursor && started;
+  const cursorVisible = cursor && started && count < text.length;
 
   return (
     <Tag ref={ref as never} className={className} aria-label={text}>
@@ -145,9 +156,7 @@ export function TerminalType({
         <span className="terminal-type-sizer">{text}</span>
         <span className="terminal-type-text">
           {typed}
-          {cursorVisible && (
-            <span className={`terminal-cursor ${count === text.length ? 'is-idle' : ''}`} />
-          )}
+          {cursorVisible && <span className="terminal-cursor" />}
         </span>
       </span>
     </Tag>
