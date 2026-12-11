@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { ArrowUp, Terminal } from 'lucide-react';
 import { CommsChannel } from './components/CommsChannel';
 import { HeroHud } from './components/HeroHud';
@@ -12,6 +13,7 @@ export function App() {
 
   return (
     <div className="hud-grid-bg flex min-h-screen flex-col text-hud-text font-sans antialiased">
+      <Analytics />
       <HudNavbar handle={identity.handle} status={identity.status} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-8 sm:px-6 sm:pt-12 sm:pb-12 lg:px-8">
