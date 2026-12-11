@@ -41,57 +41,59 @@ video {
   overflow-wrap: anywhere;
 }
 
-/* Typography reveal animations (scroll + initial load) */
-.reveal-rise {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  filter: blur(3px);
-  transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform, filter;
+/* Terminal command type/untype animation */
+.terminal-type-grid {
+  display: inline-grid;
+  align-items: baseline;
+  vertical-align: baseline;
+  max-width: 100%;
 }
 
-.reveal-rise.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  filter: blur(0);
+.terminal-type-sizer,
+.terminal-type-text {
+  grid-area: 1 / 1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-/* Mask/clip reveal for headings and short labels */
-.reveal-mask {
-  display: block;
+.terminal-type-sizer {
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.reveal-mask-inner {
+.terminal-type-text {
+  min-width: 0;
+}
+
+.terminal-cursor {
   display: inline-block;
-  opacity: 0;
-  transform: translate3d(0, 115%, 0);
-  clip-path: inset(0 0 100% 0);
-  transition:
-    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
-    clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 500ms ease;
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: transform, clip-path, opacity;
+  width: 0.58em;
+  height: 1.05em;
+  margin-left: 0.08em;
+  vertical-align: -0.15em;
+  background-color: var(--hud-rose);
+  box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.2);
+  animation: terminal-cursor-blink 1s steps(1, end) infinite;
 }
 
-.reveal-mask.is-visible .reveal-mask-inner {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  clip-path: inset(0 0 0 0);
+.terminal-cursor.is-idle {
+  opacity: 0.75;
+}
+
+@keyframes terminal-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-rise,
-  .reveal-mask-inner {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
-    transition: none !important;
+  .terminal-cursor {
+    animation: none !important;
   }
 }
 
