@@ -118,7 +118,23 @@ export function TerminalType({
             }
             // Type in when entering viewport.
             if (countRef.current < text.length) {
-              run(1);
+              if (scrollDirRef.current === 'up') {
+                // Scrolling up: reveal instantly (no animation).
+                if (timerRef.current) {
+                  window.clearInterval(timerRef.current);
+                  timerRef.current = null;
+                }
+                if (delayRef.current) {
+                  window.clearTimeout(delayRef.current);
+                  delayRef.current = null;
+                }
+                countRef.current = text.length;
+                setCount(text.length);
+                hasCompletedOnceRef.current = true;
+              } else {
+                // Scrolling down / initial load: terminal typing animation.
+                run(1);
+              }
             }
           } else if (startedRef.current) {
             // Untype only when scrolling down; keep text visible when scrolling up.
